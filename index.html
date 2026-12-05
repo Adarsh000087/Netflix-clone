@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!-- ============================================================
+     FILE 1: index.html  (STRUCTURE / SKELETON)
+     HTML = website ka skeleton. Yahan sirf batate hain ki page par KYA-KYA hoga:
+     navbar, hero banner, movie rows, popup (modal), video player.
+     Cards, rows, episodes - yeh sab JS baad mein is skeleton ke andar bharegi.
+     ============================================================ -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix Clone</title>
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║ 🔗 LINK POINT #1 : HTML ➜ CSS                            ║
+       ╚══════════════════════════════════════════════════════════╝
+       <link> tag browser ko bolta hai: "style.css bhi load karo".
+       href="style.css" = file ka naam (same folder mein honi chahiye).
+       Ise <head> mein likhte hain taaki page dikhne se PEHLE design load ho jaye. -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== NAVBAR =====
+       data-view="..." = ek custom naam. JS isse padhkar jaanegi ki kaunsa tab dabaya. -->
+  <header id="navbar" class="navbar">
+    <div class="nav-left">
+      <h1 class="logo">NETFLIX</h1>
+      <nav class="nav-links" id="navLinks">
+        <a href="#" data-view="home" class="active">Home</a>
+        <a href="#" data-view="tv">TV Shows</a>
+        <a href="#" data-view="movie">Movies</a>
+        <a href="#" data-view="list">My List</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <input type="text" id="searchInput" placeholder="Movies, shows search karo...">
+      <div class="avatar">A</div>
+    </div>
+  </header>
+
+  <!-- ===== HERO BANNER (poori screen) =====
+       Background image, title, description - sab JS bharegi -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <span id="heroTag" class="hero-tag"></span>
+      <h2 id="heroTitle"></h2>
+      <p id="heroMeta" class="hero-meta"></p>
+      <p id="heroDesc" class="hero-desc"></p>
+      <div class="hero-buttons">
+        <button class="btn btn-play" id="heroPlayBtn">▶ Play</button>
+        <button class="btn btn-info" id="heroInfoBtn">ⓘ More Info</button>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <!-- ===== MOVIE ROWS: khali hai, JS bharegi ===== -->
+  <main id="rows" class="rows"></main>
+
+  <!-- ===== NOTICE BAR (demo mode ka message) ===== -->
+  <div id="notice" class="notice"></div>
+
+  <!-- ===== MODAL (More Info popup) ===== -->
+  <div id="modal" class="modal">
+    <div class="modal-box">
+      <button id="modalClose" class="modal-close">✕</button>
+
+      <div id="modalBanner" class="modal-banner">
+        <div class="modal-fade"></div>
+        <div class="modal-banner-text">
+          <h3 id="modalTitle"></h3>
+          <div class="modal-actions">
+            <button id="modalPlay" class="btn btn-play"></button>
+            <button id="modalList" class="btn btn-info"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p id="modalMeta" class="modal-meta"></p>
+        <p id="modalDesc" class="modal-desc"></p>
+
+        <!-- Seasons + Episodes: sirf TV shows ke liye dikhega -->
+        <div id="episodesBox" class="episodes">
+          <div class="ep-head">
+            <h4>Episodes</h4>
+            <select id="seasonSelect"></select>
+          </div>
+          <div id="episodeList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== VIDEO PLAYER (demo player) ===== -->
+  <div id="player" class="player">
+    <button id="playerClose" class="player-close">← Back</button>
+    <div class="player-center">
+      <h3 id="playerTitle"></h3>
+      <p id="playerSub"></p>
+      <button id="playerToggle" class="player-toggle">⏸</button>
+    </div>
+    <div class="player-bar">
+      <span id="playerPct">0%</span>
+      <input type="range" id="playerRange" min="0" max="100" value="0">
+      <span>100%</span>
+    </div>
+  </div>
+
+
+  <!-- ╔══════════════════════════════════════════════════════════╗
+       ║ 🔗 LINK POINT #2 : HTML ➜ JavaScript                     ║
+       ╚══════════════════════════════════════════════════════════╝
+       <script src="script.js"> browser ko bolta hai: "script.js bhi chalao".
+       Ise </body> ke bilkul END mein likhte hain, kyunki JS ko upar wale
+       elements (navbar, rows, modal...) chahiye - pehle woh ban jayein,
+       phir JS unhe dhoondhe. "defer" bhi yehi kaam safe tarike se karta hai. -->
+  <script src="script.js" defer></script>
+</body>
+</html>
